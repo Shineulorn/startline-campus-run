@@ -22,3 +22,22 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# 本地数据库配置（不要提交真实密码）
+db.properties
+
+# 用户上传文件
+uploads/
+
+# 操作系统
+.DS_Store
+Thumbs.db
