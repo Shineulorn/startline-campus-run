@@ -26,4 +26,4 @@ Campus Road Race Registration & Check-in Platform
 
 ## 项目状态
 
-开发中。课程实训项目，2027 年 1 月答辩。
+苦逼大学生开发中。课程实训项目，2027 年 1 月答辩。
