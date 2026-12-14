@@ -38,6 +38,12 @@ db.properties
 # 用户上传文件
 uploads/
 
+# Node / Vue
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
 # 操作系统
 .DS_Store
 Thumbs.db
