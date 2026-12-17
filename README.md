@@ -1,25 +1,33 @@
-# StartLine · 校园路跑赛事报名与签到平台
+# StartLine · 校园体育综合服务平台
 
-Campus Road Race Registration & Check-in Platform
+Campus Sports Comprehensive Service Platform
 
-校园路跑赛事报名、审核、签到核销与成绩查询平台。JavaWeb 实训项目，采用前后端分离架构。
+校园路跑、阳光长跑、体测、运动会等体育活动的报名、签到、成绩与统计平台。JavaWeb 实训项目，采用前后端分离架构。
 
-> 说明：课程文档原技术栈为 JSP/JSTL，经指导教师同意，前端改为 Vue 3 前后端分离。文档 5.1 按实际技术栈填写。
+> 说明：课程文档原技术栈为 JSP/JSTL，经指导教师同意，前端改为 Vue 3 前后端分离。后端仍保留 JSTL 3.0 依赖以符合任务清单要求。文档 5.1 按实际技术栈填写。
 
 ## 项目结构
 
 ```text
 startline-campus-run/
-├─ backend/                 # Java 后端（Servlet + JDBC）
+├─ backend/                 # Java 后端（Servlet 6 + JDBC + HikariCP）
 │  ├─ pom.xml
 │  └─ src/main/
-│     ├─ java/com/startline/
-│     ├─ resources/
+│     ├─ java/com/startline/api/
+│     │  ├─ controller/     # Servlet 接口（HealthServlet 等）
+│     │  ├─ service/        # 业务接口与实现
+│     │  ├─ dao/            # 数据访问接口与实现
+│     │  ├─ entity/         # 实体类
+│     │  ├─ util/           # DBUtil（HikariCP）、JsonUtil
+│     │  ├─ filter/         # EncodingFilter、CorsFilter
+│     │  └─ listener/       # AppContextListener、OnlineUserListener
+│     ├─ resources/         # db.properties（本地，不入 Git）
 │     └─ webapp/
-├─ frontend/                # Vue 3 前端
-│  ├─ package.json
-│  ├─ vite.config.js
-│  └─ src/
+│        ├─ login.html      # 后端框架验收用静态登录页
+│        └─ WEB-INF/web.xml
+├─ frontend/                # Vue 3 前端（前端组负责）
+├─ db/
+│  └─ startline.sql         # 数据库初始化脚本
 ├─ docs/
 │  └─ api.md                # 前后端接口契约
 └─ README.md
@@ -42,7 +50,9 @@ startline-campus-run/
 
 - JDK 17
 - Servlet 6（Jakarta）
-- MySQL 8
+- JSTL 3.0（保留依赖）
+- MySQL 8 + mysql-connector-j 8.0.33
+- HikariCP 5.1.0
 - Tomcat 11（本机演示）
 - Maven
 
@@ -66,23 +76,31 @@ startline-campus-run/
 mysql -uroot -p --default-character-set=utf8mb4 < db/startline.sql
 ```
 
-然后复制 `backend/src/main/resources/db.properties.example` 为 `db.properties`，填写本机 MySQL 账号密码。
+然后复制 `backend/src/main/resources/db.properties.example` 为 `backend/src/main/resources/db.properties`，填写本机 MySQL 账号密码（该文件已被 `.gitignore` 忽略，不要提交）。
 
 ### 2. 后端
 
 用 IDEA 打开 `backend` 目录，等待 Maven 导入，然后：
 
 ```bash
-mvn package
+cd backend
+mvn clean package
 ```
 
 把 `target/api.war` 放进本机 Tomcat 的 `webapps`，启动后访问：
 
 ```text
 http://localhost:8080/api/health
+http://localhost:8080/api/login.html
 ```
 
-如果 IDEA 配置了 Tomcat，也可以直接部署，Context path 设为 `/api`。
+`/api/health` 返回示例：
+
+```json
+{"code":0,"msg":"ok","data":{"service":"startline-api","version":"0.2.0","time":"2026-12-17 08:50:00","db":"UP","onlineUsers":0}}
+```
+
+`db` 为 `UP` 说明 HikariCP 连接池和 MySQL 连接正常；`login.html` 为后端框架验收用静态登录页，会显示后端与数据库状态。如果 IDEA 配置了 Tomcat，也可以直接部署，Context path 设为 `/api`。
 
 ### 3. 前端
 
@@ -102,14 +120,15 @@ Vite 已配置代理，`/api` 转发到 `http://localhost:8080`，所以前端�
 
 ### 4. 验证
 
-打开前端首页，点“检查 /api/health”，看到“后端已连通”就说明前后端打通了。
+1. 浏览器打开 `http://localhost:8080/api/login.html`，看到登录页且下方显示“后端已连通 / 数据库连接正常”。
+2. 打开 `http://localhost:8080/api/health`，确认 `code=0`、`db=UP`。
 
 ## 打包与演示
 
 ```bash
 # 后端
 cd backend
-mvn package
+mvn clean package
 
 # 前端
 cd frontend
@@ -133,4 +152,4 @@ npm run build
 
 ## 项目状态
 
-苦13大学生开发中。课程实训项目，2027 年 1 月答辩。
+开发中。课程实训项目，2027 年 1 月答辩。
