@@ -60,7 +60,13 @@ startline-campus-run/
 
 ### 1. 数据库
 
-复制 `backend/src/main/resources/db.properties.example` 为 `db.properties`，填写本机 MySQL 账号密码。
+在项目根目录执行数据库脚本（会创建 `startline_campus_run` 数据库、14 张表和初始数据，可重复执行）：
+
+```bash
+mysql -uroot -p --default-character-set=utf8mb4 < db/startline.sql
+```
+
+然后复制 `backend/src/main/resources/db.properties.example` 为 `db.properties`，填写本机 MySQL 账号密码。
 
 ### 2. 后端
 
